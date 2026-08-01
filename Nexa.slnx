@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Nexa.Api/Nexa.Api.csproj" />
+  <Project Path="Nexa.Catalog.Api/Nexa.Catalog.Api.csproj" />
+  <Project Path="Nexa.Front/Nexa.Front.csproj" />
+</Solution>
