@@ -1,0 +1,6 @@
+@Nexa.Payment.Api_HostAddress = http://localhost:5080
+
+GET {{Nexa.Payment.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

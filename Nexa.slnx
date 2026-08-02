@@ -1,5 +1,8 @@
 <Solution>
-  <Project Path="Nexa.Api/Nexa.Api.csproj" />
+  <Project Path="Nexa.Booking.Api/Nexa.Booking.Api.csproj" />
+  <Project Path="Nexa.Catalog.Api.Client/Nexa.Catalog.Api.Client.csproj" />
   <Project Path="Nexa.Catalog.Api/Nexa.Catalog.Api.csproj" />
   <Project Path="Nexa.Front/Nexa.Front.csproj" />
+  <Project Path="Nexa.Notification.Api/Nexa.Notification.Api.csproj" />
+  <Project Path="Nexa.Payment.Api/Nexa.Payment.Api.csproj" />
 </Solution>
