@@ -22,3 +22,15 @@
   {
   }
   ```
+
+- **Strings nulas**: nunca utilizar `string?`. O projeto não habilita nullable reference types (`Nullable` não está definido como `enable` no csproj), então `string` já é implicitamente anulável. Utilizar sempre `string` em vez de `string?`.
+
+  Correto:
+  ```csharp
+  public string Descricao { get; init; }
+  ```
+
+  Incorreto:
+  ```csharp
+  public string? Descricao { get; init; }
+  ```

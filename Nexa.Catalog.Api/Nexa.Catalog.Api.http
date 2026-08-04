@@ -1,6 +1,134 @@
 @Nexa.Catalog.Api_HostAddress = http://localhost:5147
 
-GET {{Nexa.Catalog.Api_HostAddress}}/weatherforecast/
+### Venues ###
+
+### Get all venues
+GET {{Nexa.Catalog.Api_HostAddress}}/api/venues
 Accept: application/json
+
+###
+
+### Get venue by id
+GET {{Nexa.Catalog.Api_HostAddress}}/api/venues/00000000-0000-0000-0000-000000000000
+Accept: application/json
+
+###
+
+### Create venue
+POST {{Nexa.Catalog.Api_HostAddress}}/api/venues
+Content-Type: application/json
+
+{
+  "nome": "Arena Central",
+  "endereco": "Av. Principal, 1000",
+  "capacidadeMaxima": 5000
+}
+
+###
+
+### Update venue
+PUT {{Nexa.Catalog.Api_HostAddress}}/api/venues/00000000-0000-0000-0000-000000000000
+Content-Type: application/json
+
+{
+  "nome": "Arena Central Atualizada",
+  "endereco": "Av. Principal, 2000",
+  "capacidadeMaxima": 6000
+}
+
+###
+
+### Delete venue
+DELETE {{Nexa.Catalog.Api_HostAddress}}/api/venues/00000000-0000-0000-0000-000000000000
+
+###
+
+### Shows ###
+
+### Get all shows
+GET {{Nexa.Catalog.Api_HostAddress}}/api/shows
+Accept: application/json
+
+###
+
+### Get show by id
+GET {{Nexa.Catalog.Api_HostAddress}}/api/shows/00000000-0000-0000-0000-000000000000
+Accept: application/json
+
+###
+
+### Create show
+POST {{Nexa.Catalog.Api_HostAddress}}/api/shows
+Content-Type: application/json
+
+{
+  "nome": "Show de Rock",
+  "descricao": "Show ao vivo",
+  "dataHora": "2026-12-01T20:00:00-03:00",
+  "localId": "00000000-0000-0000-0000-000000000000"
+}
+
+###
+
+### Update show
+PUT {{Nexa.Catalog.Api_HostAddress}}/api/shows/00000000-0000-0000-0000-000000000000
+Content-Type: application/json
+
+{
+  "nome": "Show de Rock Atualizado",
+  "descricao": "Show ao vivo atualizado",
+  "dataHora": "2026-12-01T21:00:00-03:00",
+  "localId": "00000000-0000-0000-0000-000000000000"
+}
+
+###
+
+### Delete show
+DELETE {{Nexa.Catalog.Api_HostAddress}}/api/shows/00000000-0000-0000-0000-000000000000
+
+###
+
+### TicketTypes ###
+
+### Get all ticket types
+GET {{Nexa.Catalog.Api_HostAddress}}/api/tickettypes
+Accept: application/json
+
+###
+
+### Get ticket type by id
+GET {{Nexa.Catalog.Api_HostAddress}}/api/tickettypes/00000000-0000-0000-0000-000000000000
+Accept: application/json
+
+###
+
+### Create ticket type
+POST {{Nexa.Catalog.Api_HostAddress}}/api/tickettypes
+Content-Type: application/json
+
+{
+  "showId": "00000000-0000-0000-0000-000000000000",
+  "nome": "Pista",
+  "preco": 150.00,
+  "quantidadeTotal": 1000
+}
+
+###
+
+### Update ticket type
+PUT {{Nexa.Catalog.Api_HostAddress}}/api/tickettypes/00000000-0000-0000-0000-000000000000
+Content-Type: application/json
+
+{
+  "nome": "Pista Premium",
+  "preco": 200.00,
+  "quantidadeTotal": 1000,
+  "quantidadeDisponivel": 800
+}
+
+###
+
+### Delete ticket type
+DELETE {{Nexa.Catalog.Api_HostAddress}}/api/tickettypes/00000000-0000-0000-0000-000000000000
 
 ###
