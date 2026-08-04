@@ -8,6 +8,18 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
+const string FrontCorsPolicy = "NexaFront";
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(FrontCorsPolicy, policy =>
+    {
+        policy.WithOrigins("http://localhost:5261", "https://localhost:7283")
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
+});
+
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
     {
@@ -42,6 +54,8 @@ app.UseExceptionHandler();
 app.UseStatusCodePages();
 
 app.UseHttpsRedirection();
+
+app.UseCors(FrontCorsPolicy);
 
 app.UseAuthorization();
 

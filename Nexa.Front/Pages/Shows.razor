@@ -1,0 +1,61 @@
+@page "/shows"
+@using Nexa.Catalog.Api.Client.Contracts
+@inject IShowsClient ShowsClient
+
+<PageTitle>Shows</PageTitle>
+
+<h1>Shows</h1>
+
+@if (_errorMessage is not null)
+{
+    <div class="alert alert-danger" role="alert">@_errorMessage</div>
+}
+else if (_shows is null)
+{
+    <p><em>Carregando...</em></p>
+}
+else if (_shows.Count == 0)
+{
+    <p>Nenhum show cadastrado.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Descrição</th>
+                <th>Data/Hora</th>
+                <th>Local</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var show in _shows)
+            {
+                <tr>
+                    <td>@show.Nome</td>
+                    <td>@show.Descricao</td>
+                    <td>@show.DataHora.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@show.LocalId</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private ICollection<ShowResponse> _shows;
+    private string _errorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _shows = await ShowsClient.GetAllAsync();
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = $"Não foi possível carregar os shows: {ex.Message}";
+        }
+    }
+}

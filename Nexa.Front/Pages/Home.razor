@@ -1,7 +1,109 @@
 ﻿@page "/"
 
-<PageTitle>Home</PageTitle>
+<PageTitle>Nexa - Ingressos para os melhores shows</PageTitle>
 
-<h1>Hello, world!</h1>
+<section class="hero-carousel mb-5">
+    <div id="featuredShowsCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            @for (var i = 0; i < FeaturedShows.Count; i++)
+            {
+                var index = i;
+                <button type="button" data-bs-target="#featuredShowsCarousel" data-bs-slide-to="@index"
+                        class="@(index == 0 ? "active" : null)"
+                        aria-current="@(index == 0 ? "true" : null)"
+                        aria-label="Slide @(index + 1)"></button>
+            }
+        </div>
 
-Welcome to your new app.
+        <div class="carousel-inner">
+            @for (var i = 0; i < FeaturedShows.Count; i++)
+            {
+                var show = FeaturedShows[i];
+                <div class="carousel-item @(i == 0 ? "active" : null)">
+                    <div class="hero-slide" style="background-image: url('@show.ImageUrl');">
+                        <div class="hero-overlay"></div>
+                        <div class="carousel-caption">
+                            <span class="badge text-bg-danger mb-2">Mais popular</span>
+                            <h2 class="fw-bold">@show.Nome</h2>
+                            <p class="mb-2">@show.Descricao</p>
+                            <p class="mb-3 hero-meta">
+                                <span>📅 @show.DataHora.ToString("dd/MM/yyyy 'às' HH:mm")</span>
+                                <span class="mx-2">•</span>
+                                <span>📍 @show.Local</span>
+                            </p>
+                            <a href="/shows/@show.Id" class="btn btn-danger btn-lg">Comprar Ingressos</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#featuredShowsCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#featuredShowsCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Próximo</span>
+        </button>
+    </div>
+</section>
+
+<section class="container mb-5">
+    <h3 class="mb-4">Próximos Shows</h3>
+    <div class="row g-4">
+        @foreach (var show in FeaturedShows)
+        {
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card h-100 shadow-sm show-card">
+                    <img src="@show.ImageUrl" class="card-img-top" alt="@show.Nome" />
+                    <div class="card-body">
+                        <h5 class="card-title">@show.Nome</h5>
+                        <p class="card-text text-muted mb-1">📅 @show.DataHora.ToString("dd/MM/yyyy HH:mm")</p>
+                        <p class="card-text text-muted">📍 @show.Local</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0">
+                        <a href="/shows/@show.Id" class="btn btn-outline-danger w-100">Ver detalhes</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+@code {
+    // TODO: substituir por chamada à Nexa.Catalog.Api quando o cliente HTTP do catálogo estiver disponível.
+    private readonly List<FeaturedShow> FeaturedShows = new()
+    {
+        new FeaturedShow(
+            Guid.NewGuid(),
+            "Rock in Rio Experience",
+            "Uma noite inesquecível com as maiores bandas de rock do momento.",
+            DateTime.Now.AddDays(12).Date.AddHours(21),
+            "Arena Nexa - São Paulo, SP",
+            "https://picsum.photos/seed/nexa-show-1/1600/700"),
+        new FeaturedShow(
+            Guid.NewGuid(),
+            "Noite do Sertanejo",
+            "Os maiores sucessos do sertanejo universitário em um só palco.",
+            DateTime.Now.AddDays(20).Date.AddHours(20),
+            "Estádio Nexa - Goiânia, GO",
+            "https://picsum.photos/seed/nexa-show-2/1600/700"),
+        new FeaturedShow(
+            Guid.NewGuid(),
+            "Pop Festival",
+            "Os artistas pop mais ouvidos do Brasil em uma edição especial.",
+            DateTime.Now.AddDays(30).Date.AddHours(19),
+            "Espaço Nexa - Rio de Janeiro, RJ",
+            "https://picsum.photos/seed/nexa-show-3/1600/700"),
+        new FeaturedShow(
+            Guid.NewGuid(),
+            "MPB Ao Vivo",
+            "Um tributo à música popular brasileira com grandes intérpretes.",
+            DateTime.Now.AddDays(45).Date.AddHours(20),
+            "Teatro Nexa - Belo Horizonte, MG",
+            "https://picsum.photos/seed/nexa-show-4/1600/700"),
+    };
+
+    private sealed record FeaturedShow(Guid Id, string Nome, string Descricao, DateTime DataHora, string Local, string ImageUrl);
+}

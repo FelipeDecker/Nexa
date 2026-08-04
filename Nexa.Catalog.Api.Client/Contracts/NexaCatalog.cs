@@ -24,11 +24,387 @@ namespace Nexa.Catalog.Api.Client.Contracts
 {
     using System = global::System;
 
-    
+    [System.CodeDom.Compiler.GeneratedCode("NSwag", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial interface IShowsClient
+    {
+        /// <exception cref="NexaException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<System.Collections.Generic.ICollection<ShowResponse>> GetAllAsync();
 
-    
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="NexaException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<System.Collections.Generic.ICollection<ShowResponse>> GetAllAsync(System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="NexaException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<ShowResponse> CreateAsync(CreateShowRequest request);
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="NexaException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<ShowResponse> CreateAsync(CreateShowRequest request, System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="NexaException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<ShowResponse> GetByIdAsync(System.Guid id);
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="NexaException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<ShowResponse> GetByIdAsync(System.Guid id, System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="NexaException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task UpdateAsync(System.Guid id, UpdateShowRequest request);
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="NexaException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task UpdateAsync(System.Guid id, UpdateShowRequest request, System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="NexaException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task DeleteAsync(System.Guid id);
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="NexaException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task DeleteAsync(System.Guid id, System.Threading.CancellationToken cancellationToken);
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NSwag", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial interface ITicketTypesClient
+    {
+        /// <exception cref="NexaException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<System.Collections.Generic.ICollection<TicketTypeResponse>> GetAllAsync();
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="NexaException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<System.Collections.Generic.ICollection<TicketTypeResponse>> GetAllAsync(System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="NexaException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<TicketTypeResponse> CreateAsync(CreateTicketTypeRequest request);
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="NexaException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<TicketTypeResponse> CreateAsync(CreateTicketTypeRequest request, System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="NexaException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<TicketTypeResponse> GetByIdAsync(System.Guid id);
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="NexaException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<TicketTypeResponse> GetByIdAsync(System.Guid id, System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="NexaException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task UpdateAsync(System.Guid id, UpdateTicketTypeRequest request);
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="NexaException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task UpdateAsync(System.Guid id, UpdateTicketTypeRequest request, System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="NexaException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task DeleteAsync(System.Guid id);
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="NexaException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task DeleteAsync(System.Guid id, System.Threading.CancellationToken cancellationToken);
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NSwag", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial interface IVenuesClient
+    {
+        /// <exception cref="NexaException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<System.Collections.Generic.ICollection<VenueResponse>> GetAllAsync();
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="NexaException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<System.Collections.Generic.ICollection<VenueResponse>> GetAllAsync(System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="NexaException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<VenueResponse> CreateAsync(CreateVenueRequest request);
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="NexaException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<VenueResponse> CreateAsync(CreateVenueRequest request, System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="NexaException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<VenueResponse> GetByIdAsync(System.Guid id);
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="NexaException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task<VenueResponse> GetByIdAsync(System.Guid id, System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="NexaException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task UpdateAsync(System.Guid id, UpdateVenueRequest request);
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="NexaException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task UpdateAsync(System.Guid id, UpdateVenueRequest request, System.Threading.CancellationToken cancellationToken);
+
+        /// <exception cref="NexaException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task DeleteAsync(System.Guid id);
+
+        /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
+        /// <exception cref="NexaException">A server side error occurred.</exception>
+        System.Threading.Tasks.Task DeleteAsync(System.Guid id, System.Threading.CancellationToken cancellationToken);
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class ShowResponse
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
+        public System.Guid Id { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("nome")]
+        public string Nome { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("descricao")]
+        public string Descricao { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("dataHora")]
+        public System.DateTimeOffset DataHora { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("localId")]
+        public System.Guid LocalId { get; set; }
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class ProblemDetails
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("type")]
+        public string Type { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("title")]
+        public string Title { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
+        public int? Status { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("detail")]
+        public string Detail { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("instance")]
+        public string Instance { get; set; }
+
+        private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
+
+        [System.Text.Json.Serialization.JsonExtensionData]
+        public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
+        {
+            get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
+            set { _additionalProperties = value; }
+        }
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class CreateShowRequest
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("nome")]
+        [System.ComponentModel.DataAnnotations.Required]
+        [System.ComponentModel.DataAnnotations.StringLength(200, MinimumLength = 1)]
+        public string Nome { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("descricao")]
+        [System.ComponentModel.DataAnnotations.StringLength(1000)]
+        public string Descricao { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("dataHora")]
+        [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
+        public System.DateTimeOffset DataHora { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("localId")]
+        [System.ComponentModel.DataAnnotations.Required]
+        public System.Guid LocalId { get; set; }
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class UpdateShowRequest
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("nome")]
+        [System.ComponentModel.DataAnnotations.Required]
+        [System.ComponentModel.DataAnnotations.StringLength(200, MinimumLength = 1)]
+        public string Nome { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("descricao")]
+        [System.ComponentModel.DataAnnotations.StringLength(1000)]
+        public string Descricao { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("dataHora")]
+        [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
+        public System.DateTimeOffset DataHora { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("localId")]
+        [System.ComponentModel.DataAnnotations.Required]
+        public System.Guid LocalId { get; set; }
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class TicketTypeResponse
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
+        public System.Guid Id { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("showId")]
+        public System.Guid ShowId { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("nome")]
+        public string Nome { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("preco")]
+        public decimal Preco { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("quantidadeTotal")]
+        public int QuantidadeTotal { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("quantidadeDisponivel")]
+        public int QuantidadeDisponivel { get; set; }
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class CreateTicketTypeRequest
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("showId")]
+        [System.ComponentModel.DataAnnotations.Required]
+        public System.Guid ShowId { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("nome")]
+        [System.ComponentModel.DataAnnotations.Required]
+        [System.ComponentModel.DataAnnotations.StringLength(200, MinimumLength = 1)]
+        public string Nome { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("preco")]
+        [System.ComponentModel.DataAnnotations.Range(typeof(decimal), "0.01", "999999.99")]
+        public decimal Preco { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("quantidadeTotal")]
+        [System.ComponentModel.DataAnnotations.Range(0, 2147483647)]
+        public int QuantidadeTotal { get; set; }
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class UpdateTicketTypeRequest
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("nome")]
+        [System.ComponentModel.DataAnnotations.Required]
+        [System.ComponentModel.DataAnnotations.StringLength(200, MinimumLength = 1)]
+        public string Nome { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("preco")]
+        [System.ComponentModel.DataAnnotations.Range(typeof(decimal), "0.01", "999999.99")]
+        public decimal Preco { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("quantidadeTotal")]
+        [System.ComponentModel.DataAnnotations.Range(0, 2147483647)]
+        public int QuantidadeTotal { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("quantidadeDisponivel")]
+        [System.ComponentModel.DataAnnotations.Range(0, 2147483647)]
+        public int QuantidadeDisponivel { get; set; }
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class VenueResponse
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
+        public System.Guid Id { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("nome")]
+        public string Nome { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("endereco")]
+        public string Endereco { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("capacidadeMaxima")]
+        public int CapacidadeMaxima { get; set; }
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class CreateVenueRequest
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("nome")]
+        [System.ComponentModel.DataAnnotations.Required]
+        [System.ComponentModel.DataAnnotations.StringLength(200, MinimumLength = 1)]
+        public string Nome { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("endereco")]
+        [System.ComponentModel.DataAnnotations.Required]
+        [System.ComponentModel.DataAnnotations.StringLength(300, MinimumLength = 1)]
+        public string Endereco { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("capacidadeMaxima")]
+        [System.ComponentModel.DataAnnotations.Range(1, 2147483647)]
+        public int CapacidadeMaxima { get; set; }
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class UpdateVenueRequest
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("nome")]
+        [System.ComponentModel.DataAnnotations.Required]
+        [System.ComponentModel.DataAnnotations.StringLength(200, MinimumLength = 1)]
+        public string Nome { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("endereco")]
+        [System.ComponentModel.DataAnnotations.Required]
+        [System.ComponentModel.DataAnnotations.StringLength(300, MinimumLength = 1)]
+        public string Endereco { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("capacidadeMaxima")]
+        [System.ComponentModel.DataAnnotations.Range(1, 2147483647)]
+        public int CapacidadeMaxima { get; set; }
+
+    }
 
 
+
+    [System.CodeDom.Compiler.GeneratedCode("NSwag", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class NexaException : System.Exception
+    {
+        public int StatusCode { get; private set; }
+
+        public string Response { get; private set; }
+
+        public System.Collections.Generic.IReadOnlyDictionary<string, System.Collections.Generic.IEnumerable<string>> Headers { get; private set; }
+
+        public NexaException(string message, int statusCode, string response, System.Collections.Generic.IReadOnlyDictionary<string, System.Collections.Generic.IEnumerable<string>> headers, System.Exception innerException)
+            : base(message + "\n\nStatus: " + statusCode + "\nResponse: \n" + ((response == null) ? "(null)" : response.Substring(0, response.Length >= 512 ? 512 : response.Length)), innerException)
+        {
+            StatusCode = statusCode;
+            Response = response;
+            Headers = headers;
+        }
+
+        public override string ToString()
+        {
+            return string.Format("HTTP Response: \n\n{0}\n\n{1}", Response, base.ToString());
+        }
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NSwag", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class NexaException<TResult> : NexaException
+    {
+        public TResult Result { get; private set; }
+
+        public NexaException(string message, int statusCode, string response, System.Collections.Generic.IReadOnlyDictionary<string, System.Collections.Generic.IEnumerable<string>> headers, TResult result, System.Exception innerException)
+            : base(message, statusCode, response, headers, innerException)
+        {
+            Result = result;
+        }
+    }
 
 }
 

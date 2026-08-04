@@ -1,0 +1,54 @@
+.hero-carousel .hero-slide {
+    height: 480px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-carousel .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.8) 100%);
+}
+
+.hero-carousel .carousel-caption {
+    left: 5%;
+    right: auto;
+    bottom: 2.5rem;
+    max-width: 620px;
+    text-align: left;
+    z-index: 2;
+}
+
+.hero-carousel .hero-meta {
+    font-size: 0.95rem;
+}
+
+.hero-carousel .carousel-indicators {
+    z-index: 3;
+}
+
+.show-card img {
+    height: 220px;
+    object-fit: cover;
+}
+
+.show-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .show-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.15) !important;
+    }
+
+@media (max-width: 576px) {
+    .hero-carousel .hero-slide {
+        height: 320px;
+    }
+
+    .hero-carousel .carousel-caption {
+        max-width: 90%;
+    }
+}
