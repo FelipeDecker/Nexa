@@ -1,0 +1,44 @@
+﻿<header class="top-menu navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="">
+            <span class="brand-icon">🎟️</span> Nexa
+        </a>
+
+        <div class="top-menu-search d-none d-md-flex">
+            <span class="search-icon">🔎</span>
+            <input type="search" class="form-control" placeholder="Buscar shows, artistas..." />
+        </div>
+
+        <button title="Menu" class="navbar-toggler" @onclick="ToggleMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="@MenuCssClass navbar-collapse">
+            <nav class="nav top-menu-links mx-auto">
+                <NavLink class="nav-link" href="" Match="NavLinkMatch.All">Início</NavLink>
+                <NavLink class="nav-link" href="shows?categoria=musica">Música</NavLink>
+                <NavLink class="nav-link" href="shows?categoria=esportes">Esportes</NavLink>
+                <NavLink class="nav-link" href="shows?categoria=teatro-comedia">Teatro &amp; Comédia</NavLink>
+                <NavLink class="nav-link" href="shows?categoria=festivais">Festivais</NavLink>
+                <NavLink class="nav-link" href="shows?categoria=kids-familia">Kids &amp; Família</NavLink>
+            </nav>
+
+            <nav class="nav top-menu-actions">
+                <a class="nav-link" href="meus-ingressos">Meus Ingressos</a>
+                <a class="nav-link" href="perfil">Perfil</a>
+                <a class="nav-link" href="localizacao">Localização (São Paulo, SP) ⌄</a>
+            </nav>
+        </div>
+    </div>
+</header>
+
+@code {
+    private bool collapseMenu = true;
+
+    private string MenuCssClass => collapseMenu ? "collapse" : null;
+
+    private void ToggleMenu()
+    {
+        collapseMenu = !collapseMenu;
+    }
+}

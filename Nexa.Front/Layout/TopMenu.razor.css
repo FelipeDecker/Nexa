@@ -1,0 +1,103 @@
+.top-menu {
+    background-color: #14141a;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0.6rem 1rem;
+}
+
+    .top-menu .container-fluid {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: #fff !important;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
+}
+
+.brand-icon {
+    font-size: 1.1rem;
+}
+
+.top-menu-search {
+    align-items: center;
+    background-color: #24242e;
+    border-radius: 0.4rem;
+    padding: 0.35rem 0.75rem;
+    max-width: 260px;
+    width: 100%;
+}
+
+    .top-menu-search .search-icon {
+        opacity: 0.6;
+        margin-right: 0.5rem;
+    }
+
+    .top-menu-search input.form-control {
+        background-color: transparent;
+        border: none;
+        color: #fff;
+        box-shadow: none;
+        padding: 0;
+    }
+
+        .top-menu-search input.form-control::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .top-menu-search input.form-control:focus {
+            background-color: transparent;
+            box-shadow: none;
+            color: #fff;
+        }
+
+.top-menu-links {
+    gap: 1.15rem;
+    font-size: 0.92rem;
+}
+
+.top-menu-actions {
+    gap: 1.5rem;
+    white-space: nowrap;
+}
+
+.top-menu ::deep .nav-link {
+    color: rgba(255, 255, 255, 0.75);
+    padding: 0.25rem 0;
+}
+
+    .top-menu ::deep .nav-link:hover {
+        color: #fff;
+    }
+
+    .top-menu ::deep .nav-link.active {
+        color: #fff;
+        border-bottom: 2px solid #e63946;
+    }
+
+@media (min-width: 992px) {
+    .top-menu .navbar-collapse {
+        display: flex !important;
+        flex: 1;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .top-menu .container-fluid {
+        flex-wrap: wrap;
+    }
+
+    .top-menu-links, .top-menu-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+        width: 100%;
+        padding: 0.5rem 0;
+    }
+}

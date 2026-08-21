@@ -1,0 +1,120 @@
+.show-row-title {
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.show-row-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.show-row-track {
+    display: flex;
+    gap: 0.9rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    padding: 0.15rem 0.1rem 0.5rem;
+    flex: 1;
+}
+
+    .show-row-track::-webkit-scrollbar {
+        display: none;
+    }
+
+.show-row-card {
+    flex: 0 0 auto;
+    width: 160px;
+    text-decoration: none;
+    color: inherit;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background-color: #1b1b23;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .show-row-card:hover {
+        transform: translateY(-4px) scale(1.03);
+        box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.45);
+        z-index: 1;
+    }
+
+    .show-row-card img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        display: block;
+    }
+
+.show-row-card-info {
+    padding: 0.5rem 0.6rem 0.7rem;
+}
+
+.show-row-card-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 0.15rem;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.show-row-card-subtitle {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.55);
+    margin-bottom: 0.2rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.show-row-card-price {
+    font-size: 0.75rem;
+    color: #e63946;
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+.scroll-btn {
+    flex: 0 0 auto;
+    background-color: rgba(20, 20, 26, 0.85);
+    color: #fff;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    z-index: 2;
+}
+
+    .scroll-btn:hover {
+        background-color: #e63946;
+    }
+
+.scroll-btn-prev {
+    margin-right: 0.4rem;
+}
+
+.scroll-btn-next {
+    margin-left: 0.4rem;
+}
+
+@media (max-width: 576px) {
+    .show-row-card {
+        width: 130px;
+    }
+
+        .show-row-card img {
+            height: 130px;
+        }
+
+    .scroll-btn {
+        display: none;
+    }
+}

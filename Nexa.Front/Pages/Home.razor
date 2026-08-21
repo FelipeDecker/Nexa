@@ -49,26 +49,16 @@
     </div>
 </section>
 
-<section class="container mb-5">
-    <h3 class="mb-4">Próximos Shows</h3>
-    <div class="row g-4">
-        @foreach (var show in FeaturedShows)
-        {
-            <div class="col-12 col-sm-6 col-lg-3">
-                <div class="card h-100 shadow-sm show-card">
-                    <img src="@show.ImageUrl" class="card-img-top" alt="@show.Nome" />
-                    <div class="card-body">
-                        <h5 class="card-title">@show.Nome</h5>
-                        <p class="card-text text-muted mb-1">📅 @show.DataHora.ToString("dd/MM/yyyy HH:mm")</p>
-                        <p class="card-text text-muted">📍 @show.Local</p>
-                    </div>
-                    <div class="card-footer bg-transparent border-0">
-                        <a href="/shows/@show.Id" class="btn btn-outline-danger w-100">Ver detalhes</a>
-                    </div>
-                </div>
-            </div>
-        }
-    </div>
+<section class="container-fluid px-4 mb-5">
+    <ShowRow Title="🎯 Em destaque nesta semana" Items="EmDestaque" />
+    <ShowRow Title="📍 Eventos em São Paulo, SP (sua cidade)" Items="SuaCidade" />
+    <ShowRow Title="🗺️ Melhores eventos em São Paulo (seu estado)" Items="SeuEstado" />
+    <ShowRow Title="🇧🇷 Os mais vendidos no Brasil" Items="BrasilTodo" />
+    <ShowRow Title="⚽ Futebol: Campeonato Brasileiro" Items="Futebol" />
+    <ShowRow Title="🎵 Música: Shows Pop & Rock" Items="MusicaPopRock" />
+    <ShowRow Title="🎭 Teatro e Comédia" Items="TeatroComedia" />
+    <ShowRow Title="🎪 Festivais" Items="Festivais" />
+    <ShowRow Title="🎈 Kids & Família" Items="KidsFamilia" />
 </section>
 
 @code {
@@ -106,4 +96,44 @@
     };
 
     private sealed record FeaturedShow(Guid Id, string Nome, string Descricao, DateTime DataHora, string Local, string ImageUrl);
+
+    private List<ShowCardItem> EmDestaque = BuildRow("destaque", 8, "De R$ 89");
+    private List<ShowCardItem> SuaCidade = BuildRow("sp-capital", 8, "De R$ 60");
+    private List<ShowCardItem> SeuEstado = BuildRow("sp-estado", 8, "De R$ 70");
+    private List<ShowCardItem> BrasilTodo = BuildRow("brasil", 8, "De R$ 55");
+    private List<ShowCardItem> Futebol = BuildRow("futebol", 8, "De R$ 24");
+    private List<ShowCardItem> MusicaPopRock = BuildRow("pop-rock", 8, "De R$ 120");
+    private List<ShowCardItem> TeatroComedia = BuildRow("teatro", 8, "De R$ 45");
+    private List<ShowCardItem> Festivais = BuildRow("festivais", 8, "De R$ 150");
+    private List<ShowCardItem> KidsFamilia = BuildRow("kids", 8, "De R$ 35");
+
+    private static readonly (string Nome, string Subtitulo)[] Nomes =
+    {
+        ("Coldplay World Tour", "19 novembro 2026"),
+        ("Anitta Live", "13 novembro 2026"),
+        ("Taylor Swift Eras Tour", "21 setembro 2026"),
+        ("Corinthians x Flamengo", "Campeonato Brasileiro"),
+        ("Palmeiras x Grêmio", "Campeonato Brasileiro"),
+        ("Stand-up Comedy - Fabio Rabin", "Teatro Nexa"),
+        ("Show Jorge & Mateus", "Arena Nexa"),
+        ("Teatro e Comédia - A Peça", "Teatro Municipal"),
+    };
+
+    private static List<ShowCardItem> BuildRow(string seedPrefix, int count, string preco)
+    {
+        var items = new List<ShowCardItem>();
+        for (var i = 0; i < count; i++)
+        {
+            var (nome, subtitulo) = Nomes[i % Nomes.Length];
+            items.Add(new ShowCardItem(
+                Guid.NewGuid(),
+                nome,
+                subtitulo,
+                $"https://picsum.photos/seed/nexa-{seedPrefix}-{i}/300/300",
+                preco));
+        }
+
+        return items;
+    }
 }
+

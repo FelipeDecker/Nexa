@@ -1,0 +1,50 @@
+@using Nexa.Front.Models
+
+<section class="show-row mb-4">
+    <div class="d-flex align-items-center justify-content-between mb-2">
+        <h5 class="show-row-title mb-0">@Title</h5>
+    </div>
+
+    <div class="show-row-wrapper">
+        <button type="button" class="scroll-btn scroll-btn-prev" @onclick="() => ScrollAsync(-1)" aria-label="Anterior">
+            <span>&#10094;</span>
+        </button>
+
+        <div class="show-row-track" @ref="_trackRef" id="@_trackId">
+            @foreach (var item in Items)
+            {
+                <a href="/shows/@item.Id" class="show-row-card">
+                    <img src="@item.ImageUrl" alt="@item.Nome" loading="lazy" />
+                    <div class="show-row-card-info">
+                        <p class="show-row-card-title">@item.Nome</p>
+                        <p class="show-row-card-subtitle">@item.Subtitulo</p>
+                        <p class="show-row-card-price">@item.Preco</p>
+                    </div>
+                </a>
+            }
+        </div>
+
+        <button type="button" class="scroll-btn scroll-btn-next" @onclick="() => ScrollAsync(1)" aria-label="Próximo">
+            <span>&#10095;</span>
+        </button>
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Title { get; set; }
+
+    [Parameter, EditorRequired]
+    public IReadOnlyList<ShowCardItem> Items { get; set; } = Array.Empty<ShowCardItem>();
+
+    [Inject]
+    private IJSRuntime JsRuntime { get; set; }
+
+    private ElementReference _trackRef;
+    private readonly string _trackId = $"row-{Guid.NewGuid():N}";
+
+    private async Task ScrollAsync(int direction)
+    {
+        await JsRuntime.InvokeVoidAsync("nexaScroll.scrollRow", _trackRef, direction);
+    }
+}
